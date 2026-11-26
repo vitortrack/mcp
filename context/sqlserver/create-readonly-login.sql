@@ -1,4 +1,4 @@
--- Login somente leitura para o MCP detro-sqlserver. Rode UMA vez no banco de DEV
+-- Login somente leitura para o MCP sqlserver. Rode UMA vez no banco de DEV
 -- (passo a passo no README da raiz). NÃO use aspas simples na senha.
 -- Pode rodar de novo sem problema.
 

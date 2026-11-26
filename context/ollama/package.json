@@ -1,5 +1,5 @@
 {
-  "name": "detro-ollama-mcp",
+  "name": "ollama-mcp",
   "version": "1.0.0",
   "private": true,
   "type": "module",

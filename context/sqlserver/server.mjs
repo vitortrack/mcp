@@ -13,7 +13,7 @@ const MAX_ROWS = Number(process.env.MCP_DB_MAX_ROWS ?? 200);
 const TIMEOUT_MS = Number(process.env.MCP_DB_TIMEOUT_MS ?? 10000);
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]", "db", "mssql", "sqlserver"]);
 
-const log = (...args) => console.error("[detro-sqlserver]", ...args);
+const log = (...args) => console.error("[sqlserver]", ...args);
 
 function configFrom(url) {
   if (!url) throw new Error("DATABASE_URL não definida.");
@@ -115,7 +115,7 @@ const fail = (err) => ({ content: [{ type: "text", text: `Erro: ${err.message}` 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const PARAMS = z.array(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional();
 
-const server = new McpServer({ name: "detro-sqlserver", version: "1.0.0" });
+const server = new McpServer({ name: "sqlserver", version: "1.0.0" });
 
 server.registerTool(
   "listar_tabelas",

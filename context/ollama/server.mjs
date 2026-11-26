@@ -225,7 +225,7 @@ function pickModel(thread, model, personal) {
 const ok = (text) => ({ content: [{ type: "text", text }] });
 const fail = (err) => ({ content: [{ type: "text", text: `Erro: ${err.message}` }], isError: true });
 
-const server = new McpServer({ name: "detro-ollama", version: "1.0.0" });
+const server = new McpServer({ name: "ollama", version: "1.0.0" });
 
 server.registerTool(
   "ollama_ask",

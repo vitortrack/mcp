@@ -1,4 +1,4 @@
--- Login de escrita para a ferramenta executar do MCP detro-sqlserver. Rode UMA vez
+-- Login de escrita para a ferramenta executar do MCP sqlserver. Rode UMA vez
 -- no banco de DEV (passo a passo no README da raiz). NÃO use aspas simples na senha.
 -- Lê, grava e cria/altera tabelas no banco, sem ser dono nem sysadmin.
 -- Pode rodar de novo sem problema.

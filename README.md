@@ -1,13 +1,13 @@
-# detro-mcp
+# mcp
 
 Servidores MCP usados pelo Claude Code nos projetos do DETRO. Cada banco tem o
 seu servidor em `context/<banco>/`, com README próprio. Instale só os que usar.
 
 | Servidor | Pasta | O que faz |
 |---|---|---|
-| `detro-db` | [`context/postgres`](context/postgres/README.md) | consultas no Postgres de dev (escrita opcional) |
-| `detro-sqlserver` | [`context/sqlserver`](context/sqlserver/README.md) | consultas no SQL Server de dev (escrita opcional) |
-| `detro-ollama` | [`context/ollama`](context/ollama/README.md) | manda leitura e resumo ao Ollama para economizar contexto do Claude |
+| `db` | [`context/postgres`](context/postgres/README.md) | consultas no Postgres de dev (escrita opcional) |
+| `sqlserver` | [`context/sqlserver`](context/sqlserver/README.md) | consultas no SQL Server de dev (escrita opcional) |
+| `ollama` | [`context/ollama`](context/ollama/README.md) | manda leitura e resumo ao Ollama para economizar contexto do Claude |
 
 Os dois têm as mesmas ferramentas (`listar_tabelas`, `descrever_tabela`,
 `consultar`, `explicar_consulta`, `executar`), cada um no seu banco.
@@ -18,7 +18,7 @@ Os dois têm as mesmas ferramentas (`listar_tabelas`, `descrever_tabela`,
 ## Instalação
 
 ```bash
-git clone git@github.com:vitortrack/detro-mcp.git ~/Documentos/projects/detro-mcp
+git clone git@github.com:vitortrack/mcp.git ~/Documentos/projects/mcp
 ```
 
 Cada servidor lê a conexão do `.env` da própria pasta (fica fora do git), então
@@ -27,10 +27,10 @@ Os dois só aceitam host local, nas duas conexões (leitura e escrita).
 
 ---
 
-## Postgres (`detro-db`)
+## Postgres (`db`)
 
 ```bash
-cd ~/Documentos/projects/detro-mcp/context/postgres && npm install
+cd ~/Documentos/projects/mcp/context/postgres && npm install
 ```
 
 ### Usuário somente leitura
@@ -52,7 +52,7 @@ rodar de novo sem problema.
 3. Escolha um nome **novo** (ex.: `mcp_readonly`, nunca o dono das tabelas do passo 2)
    e uma senha para o usuário somente leitura, e rode o script:
    ```bash
-   cd ~/Documentos/projects/detro-mcp
+   cd ~/Documentos/projects/mcp
    docker exec -i <container_postgres> psql -U <dono_das_tabelas> -d <banco> \
      -v usuario=<usuario_readonly> -v senha=<senha_readonly> -v ON_ERROR_STOP=1 \
      < context/postgres/create-readonly-role.sql
@@ -75,7 +75,7 @@ rodar de novo sem problema.
 2. Escolha **outro** nome novo (ex.: `mcp_escrita`, nem o dono das tabelas nem
    o somente leitura) e uma senha, e rode o script:
    ```bash
-   cd ~/Documentos/projects/detro-mcp
+   cd ~/Documentos/projects/mcp
    docker exec -i <container_postgres> psql -U <dono_das_tabelas> -d <banco> \
      -v usuario=<usuario_escrita> -v senha=<senha_escrita> -v ON_ERROR_STOP=1 \
      < context/postgres/create-write-role.sql
@@ -99,18 +99,18 @@ DATABASE_URL_ESCRITA=postgres://<usuario_escrita>:<senha_escrita>@<host>:<porta>
 ### Registrar no Claude Code
 
 ```bash
-cd ~/Documentos/projects/detro-mcp/context/postgres
-claude mcp add detro-db -s user -- node "$PWD/server.mjs"
+cd ~/Documentos/projects/mcp/context/postgres
+claude mcp add db -s user -- node "$PWD/server.mjs"
 ```
 
 ---
 
-## SQL Server (`detro-sqlserver`)
+## SQL Server (`sqlserver`)
 
 Requer SQL Server 2017 ou mais novo.
 
 ```bash
-cd ~/Documentos/projects/detro-mcp/context/sqlserver && npm install
+cd ~/Documentos/projects/mcp/context/sqlserver && npm install
 ```
 
 ### Login somente leitura
@@ -131,7 +131,7 @@ de novo sem problema.
 3. Escolha um nome **novo** (ex.: `mcp_readonly`, nunca o login administrador) e
    uma senha forte **sem aspas simples**, e rode o script:
    ```bash
-   cd ~/Documentos/projects/detro-mcp
+   cd ~/Documentos/projects/mcp
    docker exec -i <container_sqlserver> /opt/mssql-tools18/bin/sqlcmd -C -b \
      -S localhost -U <login_admin> -P '<senha_admin>' -d <banco> \
      -v usuario=<usuario_readonly> senha=<senha_readonly> \
@@ -159,7 +159,7 @@ sysadmin. Pode rodar de novo sem problema.
 2. Escolha **outro** nome novo (ex.: `mcp_escrita`, nem o administrador nem o
    somente leitura) e uma senha forte **sem aspas simples**, e rode o script:
    ```bash
-   cd ~/Documentos/projects/detro-mcp
+   cd ~/Documentos/projects/mcp
    docker exec -i <container_sqlserver> /opt/mssql-tools18/bin/sqlcmd -C -b \
      -S localhost -U <login_admin> -P '<senha_admin>' -d <banco> \
      -v usuario=<usuario_escrita> senha=<senha_escrita> \
@@ -190,13 +190,13 @@ Caracteres especiais na senha (`@`, `#`, `/`, `?`, `%`) precisam ser codificados
 ### Registrar no Claude Code
 
 ```bash
-cd ~/Documentos/projects/detro-mcp/context/sqlserver
-claude mcp add detro-sqlserver -s user -- node "$PWD/server.mjs"
+cd ~/Documentos/projects/mcp/context/sqlserver
+claude mcp add sqlserver -s user -- node "$PWD/server.mjs"
 ```
 
 ---
 
-## Ollama (`detro-ollama`)
+## Ollama (`ollama`)
 
 Tira do contexto do Claude o que é só leitura: o comando roda aqui, a saída vai
 para o Ollama e o Claude recebe só o código de saída e a resposta.
@@ -211,8 +211,8 @@ conta para o modelo cloud padrão (`ollama signin`), e o modelo local baixado
 (`ollama pull qwen2.5-coder:7b`).
 
 ```bash
-cd ~/Documentos/projects/detro-mcp/context/ollama && npm install
-claude mcp add detro-ollama -s user -- node "$PWD/server.mjs"
+cd ~/Documentos/projects/mcp/context/ollama && npm install
+claude mcp add ollama -s user -- node "$PWD/server.mjs"
 ```
 
 Opcional, em `context/ollama/.env`:
@@ -239,13 +239,13 @@ caminho absoluto do servidor:
 ```json
 {
   "mcpServers": {
-    "detro-db": {
+    "db": {
       "command": "node",
-      "args": ["/home/<você>/Documentos/projects/detro-mcp/context/postgres/server.mjs"]
+      "args": ["/home/<você>/Documentos/projects/mcp/context/postgres/server.mjs"]
     },
-    "detro-sqlserver": {
+    "sqlserver": {
       "command": "node",
-      "args": ["/home/<você>/Documentos/projects/detro-mcp/context/sqlserver/server.mjs"]
+      "args": ["/home/<você>/Documentos/projects/mcp/context/sqlserver/server.mjs"]
     }
   }
 }
@@ -255,14 +255,14 @@ Não instale o mesmo servidor das duas formas, senão ele aparece duplicado.
 
 ## Pedir confirmação antes de gravar
 
-Se o projeto liberar o servidor inteiro nas permissões (ex.: `"mcp__detro-db"`
+Se o projeto liberar o servidor inteiro nas permissões (ex.: `"mcp__db"`
 no `allow`), `executar` também roda sem perguntar. Para ela sempre pedir
 confirmação, acrescente no `.claude/settings.json` do projeto:
 
 ```json
 {
   "permissions": {
-    "ask": ["mcp__detro-db__executar", "mcp__detro-sqlserver__executar"]
+    "ask": ["mcp__db__executar", "mcp__sqlserver__executar"]
   }
 }
 ```

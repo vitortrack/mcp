@@ -15,7 +15,7 @@ const MAX_ROWS = Number(process.env.MCP_DB_MAX_ROWS ?? 200);
 const TIMEOUT_MS = Number(process.env.MCP_DB_TIMEOUT_MS ?? 10000);
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "db", "postgres"]);
 
-const log = (...args) => console.error("[detro-db]", ...args);
+const log = (...args) => console.error("[db]", ...args);
 
 function assertSafeTarget(url) {
   if (!url) throw new Error("DATABASE_URL não definida.");
@@ -166,7 +166,7 @@ const ok = (text) => ({ content: [{ type: "text", text }] });
 const fail = (err) => ({ content: [{ type: "text", text: `Erro: ${err.message}` }], isError: true });
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
-const server = new McpServer({ name: "detro-db", version: "1.0.0" });
+const server = new McpServer({ name: "db", version: "1.0.0" });
 
 server.registerTool(
   "listar_tabelas",

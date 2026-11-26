@@ -1,4 +1,4 @@
--- Usuário de escrita para a ferramenta executar do MCP detro-db. Rode UMA vez no banco de DEV:
+-- Usuário de escrita para a ferramenta executar do MCP db. Rode UMA vez no banco de DEV:
 --   docker exec -i <container_postgres> psql -U <dono_das_tabelas> -d <banco> \
 --     -v usuario=<usuario_escrita> -v senha=<senha_escrita> -v ON_ERROR_STOP=1 \
 --     < context/postgres/create-write-role.sql

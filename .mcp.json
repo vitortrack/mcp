@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "detro-db": {
+    "db": {
       "command": "node",
       "args": ["context/postgres/server.mjs"]
     }

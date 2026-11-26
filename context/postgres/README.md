@@ -1,4 +1,4 @@
-# detro-db — MCP para o Postgres de desenvolvimento
+# db — MCP para o Postgres de desenvolvimento
 
 Dá ao Claude Code ferramentas para olhar o banco de dev e, opcionalmente, gravar nele:
 
@@ -26,7 +26,7 @@ Dá ao Claude Code ferramentas para olhar o banco de dev e, opcionalmente, grava
 - Sem `DATABASE_URL_ESCRITA`, `executar` só responde que a escrita está desativada.
 - Mesma trava de host local, um comando por chamada, timeout, e `COMMIT` só se
   der certo (erro = nada gravado).
-- Para pedir confirmação a cada uso: `"ask": ["mcp__detro-db__executar"]`.
+- Para pedir confirmação a cada uso: `"ask": ["mcp__db__executar"]`.
 
 ## Staging (sob demanda)
 As quatro ferramentas de leitura e `executar` aceitam `banco: "staging"`. Sem o
@@ -51,9 +51,9 @@ STAGING_SSH=-i /caminho/para/chave.pem ubuntu@<ip do servidor de staging>
 
 ## Instalação
 ```bash
-git clone git@github.com:vitortrack/detro-mcp.git ~/Documentos/projects/detro-mcp
-cd ~/Documentos/projects/detro-mcp/context/postgres && npm install
-claude mcp add detro-db -s user -- node "$PWD/server.mjs"
+git clone git@github.com:vitortrack/mcp.git ~/Documentos/projects/mcp
+cd ~/Documentos/projects/mcp/context/postgres && npm install
+claude mcp add db -s user -- node "$PWD/server.mjs"
 ```
 Com `-s user` o servidor aparece em qualquer pasta, junto dos outros MCPs. A
 conexão vem do `.env` desta pasta. Criação dos usuários (leitura e escrita) e

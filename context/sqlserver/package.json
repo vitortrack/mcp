@@ -1,5 +1,5 @@
 {
-  "name": "detro-sqlserver-mcp",
+  "name": "sqlserver-mcp",
   "version": "1.0.0",
   "private": true,
   "type": "module",

@@ -1,4 +1,4 @@
-# detro-ollama — MCP que passa leitura e resumo ao Ollama
+# ollama — MCP que passa leitura e resumo ao Ollama
 
 O Claude Code gasta contexto com tudo o que lê. Build, `tsc`, testes e logs de
 container geram milhares de linhas, e quase sempre só a conclusão importa ("tem
@@ -14,7 +14,7 @@ código de saída e a resposta curta.
 ## Divisão de trabalho com o Claude
 
 ```
-Claude ──run_digest("npx tsc --noEmit -p api", "liste os erros com arquivo:linha")──▶ detro-ollama
+Claude ──run_digest("npx tsc --noEmit -p api", "liste os erros com arquivo:linha")──▶ ollama
                                                                                        │ roda o comando (sem shell)
                                                                                        │ saída bruta ──▶ Ollama
 Claude ◀── "Código de saída: 2 · Modelo: … · api/src/x.ts:42 TS2345 …" ◀──────────────┘
@@ -64,8 +64,8 @@ conta para o modelo cloud padrão (`ollama signin`), e o modelo local baixado:
 
 ```bash
 ollama pull qwen2.5-coder:7b
-cd ~/Documentos/projects/detro-mcp/context/ollama && npm install
-claude mcp add detro-ollama -s user -- node "$PWD/server.mjs"
+cd ~/Documentos/projects/mcp/context/ollama && npm install
+claude mcp add ollama -s user -- node "$PWD/server.mjs"
 ```
 
 Confira com `/mcp`. O `cwd` do `run_digest` é relativo à pasta em que o Claude

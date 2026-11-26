@@ -1,5 +1,5 @@
 {
-  "name": "detro-db-mcp",
+  "name": "db-mcp",
   "version": "1.0.0",
   "private": true,
   "type": "module",

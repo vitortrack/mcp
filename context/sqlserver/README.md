@@ -1,6 +1,6 @@
-# detro-sqlserver — MCP para o SQL Server de desenvolvimento
+# sqlserver — MCP para o SQL Server de desenvolvimento
 
-Mesmas ferramentas do `detro-db`, para SQL Server (2017+):
+Mesmas ferramentas do `db`, para SQL Server (2017+):
 
 | Ferramenta | Para quê |
 |---|---|
@@ -29,7 +29,7 @@ Mesmas ferramentas do `detro-db`, para SQL Server (2017+):
 - Sem `DATABASE_URL_ESCRITA`, `executar` só responde que a escrita está desativada.
 - Mesma trava de host local, um comando por chamada, timeout, e `COMMIT` só se
   der certo (erro = nada gravado).
-- Para pedir confirmação a cada uso: `"ask": ["mcp__detro-sqlserver__executar"]`.
+- Para pedir confirmação a cada uso: `"ask": ["mcp__sqlserver__executar"]`.
 
 Instalação, criação dos logins (leitura e escrita) e `.env` passo a passo no
 [README da raiz](../../README.md).
